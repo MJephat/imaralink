@@ -98,7 +98,7 @@ function Footer() {
                 href="mailto:info@imaralinks.com"
                 className="block hover:text-white transition"
               >
-                info@imaralinks.com
+                imaralink.tech@gmail.com
               </a>
               <a
                 href="tel:+254700000000"

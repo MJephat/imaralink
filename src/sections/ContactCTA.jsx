@@ -42,7 +42,7 @@ function ContactCTA() {
               className="flex items-center gap-3 text-slate-600 hover:text-blue-700 transition"
             >
               <Mail size={18} />
-              info@imaralinks.com
+              imaralink.tech@gmail.com
             </a>
 
             <a

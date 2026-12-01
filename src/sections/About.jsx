@@ -115,7 +115,7 @@ export default function About() {
               }}
               className="absolute -bottom-7 -right-3 flex items-center gap-3 rounded-2xl border border-blue-100 bg-white p-4 shadow-xl sm:-right-7"
             >
-             <img src="/public/image/iMara.png" alt="iMaraLinks Logo" className="h-10 w-10 rounded-full" />
+             <img src="./image/iMara.png" alt="iMaraLinks Logo" className="h-10 w-10 rounded-full" />
 
 
               <div>
