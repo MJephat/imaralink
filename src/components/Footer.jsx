@@ -104,7 +104,7 @@ function Footer() {
                 href="tel:+254700000000"
                 className="block hover:text-white transition"
               >
-                +254 700 000 000
+                +254 713805349
               </a>
             </div>
 

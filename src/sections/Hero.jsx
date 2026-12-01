@@ -1,224 +1,230 @@
-
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Code2,
-  Landmark,
-  HeartPulse,
-  Smartphone,
-  Globe,
-  ShieldCheck,
-  Zap,
-  Cloud,
-  BarChart3,
-} from "lucide-react";
+import { ArrowRight, Code2, ShieldCheck, Zap } from "lucide-react";
 
-const technologies = [
-  { icon: Code2, title: "Software", color: "text-blue-600" },
-  { icon: Landmark, title: "Banking", color: "text-indigo-600" },
-  { icon: HeartPulse, title: "Healthcare", color: "text-sky-600" },
-  { icon: Globe, title: "Web Solutions", color: "text-blue-500" },
-];
-
-const floatingIcons = [
-  { icon: Code2, position: "left-0 top-12", delay: 0 },
-  { icon: Landmark, position: "right-2 top-0", delay: 0.5 },
-  { icon: HeartPulse, position: "right-0 bottom-24", delay: 1 },
-  { icon: Smartphone, position: "left-4 bottom-8", delay: 1.5 },
-];
-
-export default function Hero() {
+function Hero() {
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/70 to-sky-50 pt-32 pb-20 lg:pt-40 lg:pb-28"
-    >
-      {/* BACKGROUND DECORATION */}
-      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-100/50 blur-3xl" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-sky-100/60 blur-3xl" />
+    <section id="home" className="relative overflow-hidden bg-white">
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 lg:grid-cols-2 lg:px-8">
+      {/* Background */}
+      <div className="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=90"
+          alt=""
+          className="h-full w-full object-cover object-center opacity-20"
+        />
 
-        {/* LEFT CONTENT */}
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-blue-50/70" />
+      </div>
+
+      {/* Background decoration */}
+      <div className="pointer-events-none absolute -right-40 top-0 h-[500px] w-[500px] rounded-full bg-blue-200/30 blur-3xl" />
+
+      {/* NAVIGATION */}
+      <header className="relative z-20 border-b border-slate-100 bg-white/80 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+
+          {/* Logo */}
+          <a href="#home" className="flex items-center gap-2">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-700">
+              <Code2 className="text-white" size={20} />
+            </div>
+
+            <span className="text-lg font-extrabold tracking-tight text-slate-900">
+              iMara<span className="text-blue-700">Links</span>
+            </span>
+          </a>
+
+          {/* Navigation */}
+          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
+            <a href="#home" className="text-blue-700">
+              Home
+            </a>
+            <a href="#about" className="transition hover:text-blue-700">
+              About
+            </a>
+            <a href="#services" className="transition hover:text-blue-700">
+              Services
+            </a>
+            <a href="#projects" className="transition hover:text-blue-700">
+              Solutions
+            </a>
+            <a href="#contact" className="transition hover:text-blue-700">
+              Contact
+            </a>
+          </nav>
+
+          {/* CTA */}
+          <a
+            href="#contact"
+            className="hidden items-center gap-2 rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-700/20 transition hover:bg-blue-800 sm:inline-flex"
+          >
+            Get Started
+            <ArrowRight size={16} />
+          </a>
+
+        </div>
+      </header>
+
+      {/* HERO CONTENT */}
+      <div className="relative mx-auto grid min-h-[480px] max-w-7xl items-center gap-8 px-5 py-16 lg:grid-cols-2 lg:px-8 lg:py-20">
+
+        {/* LEFT SIDE */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
+          className="relative z-10"
         >
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 shadow-sm">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-blue-600" />
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
-              Innovative Software Solutions
+
+          {/* Label */}
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5">
+            <span className="h-2 w-2 rounded-full bg-blue-600" />
+
+            <span className="text-xs font-semibold tracking-wide text-blue-700">
+              Technology & Digital Innovation
             </span>
           </div>
 
-          <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-950 sm:text-5xl lg:text-[62px]">
-            Building Digital Solutions That Move{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-sky-500 bg-clip-text text-transparent">
-              Businesses Forward.
+          {/* Heading */}
+            <h1 className="max-w-2xl text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            Building Digital Solutions{" "}
+            <span className="text-blue-700">
+              That Move Businesses Forward.
             </span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 md:text-lg">
-            We design, develop and integrate innovative software
-            solutions that help businesses operate smarter, automate
-            processes and achieve more.
+          {/* Description */}
+          <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 md:text-lg">
+            We develop innovative software solutions that simplify business
+            operations, connect systems, and help organizations grow in a
+            rapidly evolving digital world.
           </p>
 
-          {/* CTA BUTTONS */}
+          {/* Benefits */}
+          <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-slate-700">
+            <div className="flex items-center gap-2">
+              <ShieldCheck size={17} className="text-blue-600" />
+              Reliable Solutions
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Zap size={17} className="text-blue-600" />
+              Business Automation
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Code2 size={17} className="text-blue-600" />
+              Custom Software
+            </div>
+          </div>
+
+          {/* Buttons */}
           <div className="mt-9 flex flex-wrap gap-4">
-            <a
-              href="#services"
-              className="group inline-flex items-center gap-3 rounded-xl bg-blue-600 px-7 py-4 font-bold text-white shadow-lg shadow-blue-200 transition duration-300 hover:-translate-y-1 hover:bg-blue-700"
-            >
-              Explore Our Services
-              <ArrowRight
-                size={19}
-                className="transition group-hover:translate-x-1"
-              />
-            </a>
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-7 py-4 font-bold text-blue-700 transition hover:border-blue-600 hover:bg-blue-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-700/20 transition hover:-translate-y-0.5 hover:bg-blue-800"
             >
-              Let's Talk
+              Get Started
+              <ArrowRight size={18} />
             </a>
-          </div>
 
-          {/* TRUST POINTS */}
-          <div className="mt-10 flex flex-wrap gap-x-7 gap-y-4">
-            {[
-              { icon: ShieldCheck, text: "Trusted Technology Partner" },
-              { icon: Zap, text: "Reliable Solutions" },
-            ].map((item) => (
-              <div
-                key={item.text}
-                className="flex items-center gap-2 text-sm font-semibold text-slate-600"
-              >
-                <item.icon size={19} className="text-blue-600" />
-                {item.text}
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* RIGHT TECHNOLOGY VISUAL */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="relative mx-auto w-full max-w-xl"
-        >
-          {/* GLOW */}
-          <div className="absolute inset-10 rounded-full bg-blue-300/30 blur-3xl" />
-
-          {/* MAIN DASHBOARD */}
-          <div className="relative rounded-[2rem] border border-white bg-white/80 p-5 shadow-2xl shadow-blue-200/50 backdrop-blur-xl sm:p-7">
-
-            <div className="mb-7 flex items-center justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-blue-600">
-                  iMaraLinks Technology
-                </p>
-                <h2 className="mt-2 text-xl font-extrabold text-slate-900">
-                  Connected Solutions
-                </h2>
-              </div>
-
-              <div className="rounded-xl bg-blue-50 p-3 text-blue-600">
-                <Cloud size={27} />
-              </div>
-            </div>
-
-            {/* MAIN FEATURE */}
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-900 p-6 text-white">
-              <div className="absolute -right-8 -top-10 h-40 w-40 rounded-full border border-white/20" />
-              <div className="absolute -right-2 -top-4 h-28 w-28 rounded-full border border-white/20" />
-
-              <div className="relative z-10">
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-white/15 p-3">
-                    <Code2 size={29} />
-                  </div>
-                  <div>
-                    <p className="text-sm text-blue-100">
-                      Digital transformation
-                    </p>
-                    <h3 className="text-xl font-bold">
-                      Smart Business Technology
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="mt-8 flex items-end justify-between">
-                  <div>
-                    <p className="text-sm text-blue-100">
-                      Built around your business
-                    </p>
-                    <p className="mt-1 text-2xl font-extrabold">
-                      Innovation. Integration.
-                    </p>
-                  </div>
-                  <BarChart3 size={45} className="text-blue-200" />
-                </div>
-              </div>
-            </div>
-
-            {/* TECHNOLOGY CARDS */}
-            <div className="mt-5 grid grid-cols-2 gap-4">
-              {technologies.map((item, index) => (
-                <motion.div
-                  key={item.title}
-                  whileHover={{ y: -5 }}
-                  className="rounded-xl border border-slate-100 bg-slate-50 p-4 transition hover:border-blue-200 hover:bg-blue-50"
-                >
-                  <item.icon
-                    size={27}
-                    className={`${item.color} mb-3`}
-                  />
-                  <p className="font-bold text-slate-800">
-                    {item.title}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500">
-                    Digital solutions
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-
-            <div className="mt-5 flex items-center gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-              <div className="rounded-lg bg-white p-2 text-blue-600">
-                <ShieldCheck size={23} />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-slate-800">
-                  Technology you can rely on
-                </p>
-                <p className="text-xs text-slate-500">
-                  Solutions designed for business growth
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* FLOATING ICONS */}
-          {floatingIcons.map((item, index) => (
-            <motion.div
-              key={index}
-              animate={{ y: [0, -12, 0] }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                delay: item.delay,
-              }}
-              className={`absolute ${item.position} z-20 hidden rounded-2xl border border-blue-100 bg-white p-4 text-blue-600 shadow-xl sm:block`}
+            <a
+              href="#services"
+              className="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-white/80 px-6 py-3.5 text-sm font-semibold text-blue-700 transition hover:border-blue-700 hover:bg-blue-50"
             >
-              <item.icon size={25} />
-            </motion.div>
-          ))}
+              Explore Solutions
+            </a>
+
+          </div>
+
+          {/* Bottom text */}
+          <div className="mt-7 flex items-center gap-2 text-sm text-slate-500">
+            <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+            Technology built around your business needs.
+          </div>
+
         </motion.div>
+
+        {/* RIGHT SIDE - TECHNOLOGY VISUAL */}
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.9 }}
+          className="relative hidden h-[450px] items-center justify-center lg:flex"
+        >
+
+          {/* Visual background */}
+         <div className="absolute inset-0 rounded-full bg-blue-100/60 blur-3xl" />
+
+            <div className="relative h-full w-full">
+
+            {/* Main technology image */}
+                <img
+                    src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=90"
+                    alt="Laptop displaying a software development workspace"
+                    className="absolute inset-0 h-full w-full object-contain"
+                    style={{
+                    maskImage:
+                        "radial-gradient(ellipse at center, black 55%, transparent 100%)",
+                    WebkitMaskImage:
+                        "radial-gradient(ellipse at center, black 55%, transparent 100%)",
+                    }}
+                />
+
+             {/* Soft blue blending overlay */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-50/10 via-transparent to-blue-100/20" />
+
+                {/* Floating card - integrations */}
+                <motion.div
+                    animate={{ y: [0, -8, 0] }}
+                    transition={{ duration: 4, repeat: Infinity }}
+                    className="absolute left-4 top-12 rounded-xl border border-white/80 bg-white/90 p-4 shadow-xl backdrop-blur-md"
+                >
+               <div className="flex items-center gap-3">
+                <div className="rounded-lg bg-blue-100 p-2">
+                    <Code2 size={22} className="text-blue-700" />
+                </div>
+
+                <div>
+                    <p className="text-sm font-bold text-slate-800">
+                    Smart Integrations
+                    </p>
+                    <p className="text-xs text-slate-500">
+                    Connected systems
+                    </p>
+                </div>
+                </div>
+            </motion.div>
+
+            {/* Floating card - automation */}
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 5, repeat: Infinity }}
+              className="absolute bottom-12 right-0 rounded-xl border border-white/80 bg-white/90 p-4 shadow-xl backdrop-blur-md"
+            >
+              <div className="flex items-center gap-3">
+                <div className="rounded-lg bg-green-100 p-2">
+                  <Zap size={22} className="text-green-600" />
+                </div>
+
+                <div>
+                  <p className="text-sm font-bold text-slate-800">
+                    Business Automation
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    Faster workflows
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+          </div>
+        </motion.div>
+
       </div>
     </section>
   );
 }
+
+export default Hero;

@@ -115,9 +115,8 @@ export default function About() {
               }}
               className="absolute -bottom-7 -right-3 flex items-center gap-3 rounded-2xl border border-blue-100 bg-white p-4 shadow-xl sm:-right-7"
             >
-              <div className="rounded-xl bg-blue-600 p-3 text-white">
-                <Network size={25} />
-              </div>
+             <img src="/public/image/iMara.png" alt="iMaraLinks Logo" className="h-10 w-10 rounded-full" />
+
 
               <div>
                 <p className="font-extrabold text-slate-900">

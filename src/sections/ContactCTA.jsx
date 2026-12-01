@@ -50,7 +50,7 @@ function ContactCTA() {
               className="flex items-center gap-3 text-slate-600 hover:text-blue-700 transition"
             >
               <Phone size={18} />
-              +254 700 000 000
+              +254 713805349
             </a>
           </div>
         </motion.div>

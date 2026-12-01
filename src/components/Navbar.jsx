@@ -34,14 +34,16 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 z-50 w-full border-b border-slate-100 bg-white/95 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      {/* <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8"> */}
+        <nav className="flex w-full items-center justify-between px-3 py-4 lg:px-4">
 
         {/* BRAND LOGO */}
         <a href="#home" onClick={closeMenu}
           className="flex items-center gap-2.5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-200">
-            <Network size={25} strokeWidth={2.5} />
-          </div>
+          {/* <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-200"> */}
+            {/* <Network size={25} strokeWidth={2.5} /> */}
+            <img src="/public/image/iMara.png" alt="iMaraLinks Logo" className="h-10 w-10 rounded-full" />
+          {/* </div> */}
 
           <div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
