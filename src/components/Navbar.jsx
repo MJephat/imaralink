@@ -1,6 +1,6 @@
 
-import { useState } from "react";
-import { Menu, X, ChevronDown, Network } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, X, ChevronDown, Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
@@ -25,12 +25,21 @@ const navLinks = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(
+    () => window.localStorage.getItem("theme") === "dark",
+  );
 
   const closeMenu = () => {
     setMenuOpen(false);
-    setServicesOpen(false);
   };
+
+  useEffect(() => {
+    const theme = isDarkMode ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("theme", theme);
+  }, [isDarkMode]);
+
+  const toggleTheme = () => setIsDarkMode((darkMode) => !darkMode);
 
   return (
     <header className="fixed top-0 left-0 z-50 w-full border-b border-slate-100 bg-white/95 backdrop-blur-xl">
@@ -91,6 +100,17 @@ export default function Navbar() {
         >
           Get a Quote <span>→</span>
         </a>
+
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="rounded-lg p-2 text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
+          aria-label={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
+          aria-pressed={isDarkMode}
+          title={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
+        >
+          {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
+        </button>
 
         {/* MOBILE MENU BUTTON */}
         <button
